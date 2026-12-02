@@ -5,8 +5,7 @@
 BiciLog es un servicio de transporte en bicicleta que envía documentos y paquetes.
 Hasta ahora llevaba todo en planillas, y eso causaba códigos repetidos y errores en los cobros.
 
-Este proyecto es una aplicación de escritorio que permite registrar las solicitudes de envío,
-calcular cuánto cuesta cada una y guardar todo en una base de datos.
+Este proyecto es una aplicación de escritorio que permite registrar las solicitudes de envío, calcular cuánto cuesta cada una y guardar todo en una base de datos.
 
 ## Integrantes
 - Renata Díaz 
@@ -27,4 +26,4 @@ calcular cuánto cuesta cada una y guardar todo en una base de datos.
 Java 21, JavaFX, Maven y MySQL.
 
 ## Cómo usarlo
-(Pendiente: lo completamos cuando el proyecto esté listo)
+(Pendiente: lo completamos cuando el proyecto esté realizado)
