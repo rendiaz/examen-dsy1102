@@ -1,11 +1,30 @@
-# Examen Final Transversal - DSY1102
+# Examen Final Transversal – DSY1102
 
-## Descripción del Proyecto
-Repositorio oficial para el desarrollo y control de versiones del Examen Final Transversal (EFT) de la asignatura **DSY1102**. *(Pendiente de asignación del caso de negocio)*.
+## BiciLog
+
+BiciLog es un servicio de transporte en bicicleta que envía documentos y paquetes.
+Hasta ahora llevaba todo en planillas, y eso causaba códigos repetidos y errores en los cobros.
+
+Este proyecto es una aplicación de escritorio que permite registrar las solicitudes de envío,
+calcular cuánto cuesta cada una y guardar todo en una base de datos.
 
 ## Integrantes
-* **[Renata Díaz]** – [rena.diazr@duocuc.cl]
-* **[Bruno Villegas]** – [br.villegas@duocuc.cl]
+- Renata Díaz 
+- Bruno Villegas
 
-## Estructura y Avances
-* Se irá actualizando progresivamente a medida que avance el desarrollo del proyecto.
+## Qué puede hacer la aplicación
+- Registrar solicitudes y remitentes
+- Ver todas las solicitudes en una tabla
+- Buscar por código o por nombre del remitente
+- Editar y eliminar solicitudes
+- Calcular el valor de cada envío
+
+## Variantes asignadas 
+- R3: límite de solicitudes activas por tipo de envío
+- I1: colores y diseño acordes a BiciLog
+
+## Con qué está hecho
+Java 21, JavaFX, Maven y MySQL.
+
+## Cómo usarlo
+(Pendiente: lo completamos cuando el proyecto esté listo)
