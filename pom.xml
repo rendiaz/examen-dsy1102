@@ -65,7 +65,12 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>cl.duoc.bicilog.HelloApp</mainClass>
+                            <mainClass>cl.duoc.bicilog/cl.duoc.bicilog.Launcher</mainClass>
+                            <options>
+                                <option>--enable-native-access=javafx.graphics</option> <!-- arregla los warnings de las restricciones de java 21 otorgando los permisos correspondientes-->
+
+                                <option>--sun-misc-unsafe-memory-access=allow</option>
+                            </options>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>
