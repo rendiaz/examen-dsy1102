@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<!-- formulario para registrar y editar -->
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="cl.duoc.bicilog.controller.FormController"
+      spacing="5" style="-fx-padding:15;">
+
+    <Label fx:id="lblTitulo" text="Nueva solicitud"/>
+
+    <Label text="Codigo:"/>
+    <TextField fx:id="txtCodigo"/>
+    <Label text="Descripcion:"/>
+    <TextField fx:id="txtDescripcion"/>
+    <Label text="Cantidad de envios:"/>
+    <TextField fx:id="txtCantidad"/>
+    <Label text="Tipo:"/>
+    <ComboBox fx:id="cmbTipo" maxWidth="Infinity"/>
+
+    <Label text="Kilometros:"/>
+    <TextField fx:id="txtKilometros"/>
+    <Label text="Prioridad:"/>
+    <ComboBox fx:id="cmbPrioridad" maxWidth="Infinity"/>
+    <Label text="Tamano:"/>
+    <ComboBox fx:id="cmbTamanio" maxWidth="Infinity"/>
+    <Label text="Proteccion:"/>
+    <ComboBox fx:id="cmbProteccion" maxWidth="Infinity"/>
+
+    <Label text="Remitente:"/>
+    <ComboBox fx:id="cmbRemitente" maxWidth="Infinity"/>
+    <Label fx:id="lblInfoRemitente"/>
+    <CheckBox fx:id="chkNuevoRemitente" text="Remitente nuevo"/>
+    <Label text="Codigo remitente:"/>
+    <TextField fx:id="txtRemCodigo"/>
+    <Label text="Nombre remitente:"/>
+    <TextField fx:id="txtRemNombre"/>
+    <Label text="Correo remitente:"/>
+    <TextField fx:id="txtRemCorreo"/>
+
+    <HBox spacing="5">
+        <Button text="Guardar" onAction="#onGuardar"/>
+        <Button text="Cancelar" onAction="#onCancelar"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,13 @@
+/* estilos de bicilog se agrego color verde porque son bicicletas supongo que mas ecologico  */
+
+.encabezado {
+    -fx-background-color: green;
+}
+
+.titulo {
+    -fx-text-fill: white;
+}
+
+.subtitulo {
+    -fx-text-fill: white;
+}

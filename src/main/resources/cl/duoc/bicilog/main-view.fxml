@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- vista principal: arriba el encabezado, al centro buscador + tabla, abajo la barra de estado -->
+<!-- fx:controller conecta este fxml con MainController y cada fx:id con su @FXML -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.bicilog.controller.MainController"
+            prefWidth="900" prefHeight="560">
+    <top>
+        <VBox styleClass="encabezado">
+            <Label text="BiciLog" styleClass="titulo"/>
+            <Label text="Gestion de solicitudes de transporte en bicicleta" styleClass="subtitulo"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="16" right="20" bottom="8" left="20"/>
+            </padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <!-- RF3: no tiene boton, el controlador escucha lo que se escribe -->
+                <TextField fx:id="txtBuscar" promptText="Buscar por codigo o nombre del remitente..."
+                           HBox.hgrow="ALWAYS"/>
+                <!-- onAction="#metodo" llama al metodo @FXML del controlador cuando se hace clic -->
+                <Button text="Nueva" onAction="#onNueva" styleClass="boton-primario"/>
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Eliminar" onAction="#onEliminar" styleClass="boton-peligro"/>
+            </HBox>
+            <!-- RF2: la tabla; las columnas se configuran en initialize() del controlador -->
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Codigo"/>
+                    <TableColumn fx:id="colTipo" text="Tipo"/>
+                    <TableColumn fx:id="colRemitente" text="Remitente"/>
+                    <TableColumn fx:id="colEstado" text="Estado"/>
+                    <TableColumn fx:id="colValor" text="Valor"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+    <bottom>
+        <Label fx:id="lblEstado" text="Listo" styleClass="barra-estado" maxWidth="Infinity"/>
+    </bottom>
+</BorderPane>
