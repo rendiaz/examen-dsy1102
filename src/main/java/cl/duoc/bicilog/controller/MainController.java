@@ -111,7 +111,10 @@ public class MainController {
             ventana.setTitle("Solicitud de envio");
             //modal: no se puede tocar la ventana de atras hasta cerrar esta
             ventana.initModality(Modality.APPLICATION_MODAL);
-            ventana.setScene(new Scene(raiz));
+            Scene escenaFormulario = new Scene(raiz); // <-- Cambien esto
+
+            escenaFormulario.getStylesheets().add(getClass().getResource("/cl/duoc/bicilog/estilos.css").toExternalForm());
+            ventana.setScene(escenaFormulario);
             //espera a que se cierre el formulario y despues sigue
             ventana.showAndWait();
 

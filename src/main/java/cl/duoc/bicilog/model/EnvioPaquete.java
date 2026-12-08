@@ -25,7 +25,7 @@ public class EnvioPaquete extends OrdenEnvio{
 
     @Override
     public String obtenerResumen() {
-        return "Envio de Parquete ["+ getCodigo() + "] - " +getCantidadEnvios() + " envios, tamaño  " + tamanio + ", protección" + proteccion + ". Remitente: " +getRemitente().getNombre();
+        return "Envio de Paquete ["+ getCodigo() + "] - " +getCantidadEnvios() + " envios, tamaño  " + tamanio + ", protección" + proteccion + ", Remitente: " +getRemitente().getNombre();
     }
 
     public String getTamanio() {

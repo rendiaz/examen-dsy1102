@@ -3,8 +3,8 @@
 <?import javafx.scene.control.*?>
 
 <!-- formulario para registrar y editar -->
-<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="cl.duoc.bicilog.controller.FormController"
-      spacing="5" style="-fx-padding:15;">
+<ScrollPane xmlns:fx="http://javafx.com/fxml" fx:controller="cl.duoc.bicilog.controller.FormController" fitToWidth="true">
+<VBox spacing="5" style="-fx-padding:15;">
 
     <Label fx:id="lblTitulo" text="Nueva solicitud"/>
 
@@ -42,3 +42,4 @@
         <Button text="Cancelar" onAction="#onCancelar"/>
     </HBox>
 </VBox>
+</ScrollPane>

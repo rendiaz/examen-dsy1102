@@ -12,7 +12,7 @@ public class EnvioDocumentos extends OrdenEnvio{
 
         }
         if (prioridad == null || (!prioridad.equalsIgnoreCase("normal") && !prioridad.equalsIgnoreCase("urgente"))){
-            throw new IllegalArgumentException("la prioridad debe ser 'normal o 'urgente" );
+            throw new IllegalArgumentException("la prioridad debe ser 'normal o 'urgente'" );
         }
         this.kilometros=kilometros;
         this.prioridad=prioridad;

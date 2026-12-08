@@ -69,7 +69,6 @@ public class OrdenEnvioDAOImplement implements OrdenEnvioDAO{
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                System.out.println("DEBUG -> correo leido de la BD: [" + rs.getString("remitente_correo") + "]");//debuggg
                 Remitente remitente = new Remitente(
                         rs.getString("remitente_codigo").trim(),
                         rs.getString("remitente_nombre").trim(),
