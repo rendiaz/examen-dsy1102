@@ -1,7 +1,7 @@
 package cl.duoc.bicilog.dao;
 
 import cl.duoc.bicilog.model.OrdenEnvio;
-import cl.duoc.bicilog.dao.PersistenciaException;
+import cl.duoc.bicilog.Excepciones.PersistenciaException;
 import java.util.List;
 
 public interface OrdenEnvioDAO {

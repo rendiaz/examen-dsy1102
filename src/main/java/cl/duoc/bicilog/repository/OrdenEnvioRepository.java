@@ -6,7 +6,7 @@ import cl.duoc.bicilog.dao.RemitenteDAO;
 //el modelo y la excepcion de reglas de negocio
 import cl.duoc.bicilog.model.EnvioDocumentos;
 import cl.duoc.bicilog.model.OrdenEnvio;
-import cl.duoc.bicilog.model.ReglaNegocioException;
+import cl.duoc.bicilog.Excepciones.ReglaNegocioException;
 import cl.duoc.bicilog.model.Remitente;
 
 //para guardar y devolver listas de solicitudes

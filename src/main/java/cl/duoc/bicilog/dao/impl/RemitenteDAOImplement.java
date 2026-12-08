@@ -1,7 +1,7 @@
 package cl.duoc.bicilog.dao.impl;
 
 import cl.duoc.bicilog.dao.RemitenteDAO;
-import cl.duoc.bicilog.dao.PersistenciaException;
+import cl.duoc.bicilog.Excepciones.PersistenciaException;
 import cl.duoc.bicilog.model.Remitente;
 import cl.duoc.bicilog.conexion.ConexionBD;
 
@@ -60,9 +60,9 @@ public class RemitenteDAOImplement implements RemitenteDAO {
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 lista.add(new Remitente(
-                        rs.getString("codigo"),
-                        rs.getString("nombre"),
-                        rs.getString("correo")
+                        rs.getString("codigo").trim(),
+                        rs.getString("nombre").trim(),
+                        rs.getString("correo").trim()
                 ));
             }
         } catch (SQLException e) {

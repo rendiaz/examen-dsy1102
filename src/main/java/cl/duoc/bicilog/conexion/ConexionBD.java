@@ -7,7 +7,7 @@ import java.sql.SQLException;
 //aca estan los datos de conexion a mysql, si cambian se cambian por aca
 public class ConexionBD {
     //formato mysql -> jdbc:mysql://servidor:puerto/base_de_datos
-    private static final String URL = "jdbc:mysql://localhost:3306/bicilog_bd";
+    private static final String URL = "jdbc:mysql://localhost:3306/bicilog_db";
     private static final String USUARIO = "bicilog_user";
     private static final String CLAVE = "Bicilog2026!";
 

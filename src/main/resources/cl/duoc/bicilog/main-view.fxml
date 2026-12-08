@@ -34,6 +34,8 @@
                 <columns>
                     <TableColumn fx:id="colCodigo" text="Codigo"/>
                     <TableColumn fx:id="colTipo" text="Tipo"/>
+                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="150.0"/>
+                    <TableColumn fx:id="colCantidad" text="Cant. Envíos" prefWidth="80.0"/>
                     <TableColumn fx:id="colRemitente" text="Remitente"/>
                     <TableColumn fx:id="colEstado" text="Estado"/>
                     <TableColumn fx:id="colValor" text="Valor"/>

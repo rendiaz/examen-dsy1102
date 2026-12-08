@@ -44,7 +44,7 @@ public class FormController {
         cmbTipo.getItems().addAll(DOCUMENTOS, PAQUETE);
         cmbPrioridad.getItems().addAll("normal", "urgente");
         cmbTamanio.getItems().addAll("pequeno", "mediano");
-        cmbProteccion.getItems().addAll("simple", "reforzado");
+        cmbProteccion.getItems().addAll("simple", "reforzada");
 
         //se deja seleccionada la primera opcion de cada lista
         cmbTipo.getSelectionModel().selectFirst();
@@ -61,7 +61,47 @@ public class FormController {
         actualizarModoRemitente();
 
         //al elegir un remitente se muestra cuantas solicitudes tiene (usa la sobrecarga buscar(Remitente))
+
         cmbRemitente.valueProperty().addListener((obs, ant, act) -> mostrarInfoRemitente(act));
+
+        //prueba formateador de codigo
+        txtCodigo.setTextFormatter(new javafx.scene.control.TextFormatter<>(change ->{
+            if(!change.getControlNewText().startsWith("ENV-")){
+                return null;
+            }
+
+            if (change.getText().matches("[a-zA-Z0-9-]*")) {
+                change.setText(change.getText().toUpperCase());
+                return change;
+            }
+            return null;
+        }));
+        txtRemCodigo.setTextFormatter(new javafx.scene.control.TextFormatter<>(change ->{
+            if (change.isDeleted() && !change.getControlNewText().startsWith("ENT-")){
+                return null;//AAAAAAAAAAAAAAA
+            }
+            if (change.getText().matches("[a-zA-Z0-9-]*")){
+                change.setText(change.getText().toUpperCase());
+                return change;
+            }
+            return null;
+        }));
+
+        txtKilometros.setTextFormatter(new javafx.scene.control.TextFormatter<>(change ->{
+            if (change.getText().matches("\\d*")) {
+                return change;
+            }
+            return null;
+        }));
+        txtCantidad.setTextFormatter(new javafx.scene.control.TextFormatter<>(change ->{
+            if (change.getText().matches("\\d*")) {
+                return change;
+            }
+            return null;
+        }));
+
+
+
     }
 
     //MainController llama a este metodo para pasarnos el repository y, si es edicion, la solicitud
@@ -72,6 +112,9 @@ public class FormController {
             if (orden != null) {
                 esEdicion = true;
                 precargar(orden);
+            } else {
+                txtCodigo.setText("ENV-");
+                txtCodigo.positionCaret(txtCodigo.getText().length());
             }
         } catch (Exception e) {
             error(e);
@@ -96,6 +139,11 @@ public class FormController {
         txtRemCodigo.setDisable(!nuevo);
         txtRemNombre.setDisable(!nuevo);
         txtRemCorreo.setDisable(!nuevo);
+
+        if (nuevo && (txtRemCodigo.getText() == null || txtRemCodigo.getText().isEmpty())){
+            txtRemCodigo.setText("ENT-");
+            txtRemCodigo.positionCaret(txtRemCodigo.getText().length());
+        }
     }
 
     //muestra cuantas solicitudes tiene el remitente elegido
@@ -178,7 +226,7 @@ public class FormController {
     private Remitente leerRemitente() {
         if (chkNuevoRemitente.isSelected()) {
             //el constructor de Remitente valida codigo, correo y nombre
-            return new Remitente(txtRemCodigo.getText().trim(), txtRemCorreo.getText().trim(), txtRemNombre.getText().trim());
+            return new Remitente(txtRemCodigo.getText().trim(), txtRemNombre.getText().trim(), txtRemCorreo.getText().trim());
         }
         Remitente elegido = cmbRemitente.getValue();
         if (elegido == null) throw new IllegalArgumentException("Seleccione un remitente o registre uno nuevo");
@@ -218,6 +266,7 @@ public class FormController {
 
     //muestra el error en una ventanita
     private void error(Exception e) {
+        e.printStackTrace();
         new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
     }
 }

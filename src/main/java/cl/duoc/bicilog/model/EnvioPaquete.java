@@ -9,7 +9,7 @@ public class EnvioPaquete extends OrdenEnvio{
         if (tamanio == null || (!tamanio.equalsIgnoreCase("pequeno") && !tamanio.equalsIgnoreCase("mediano"))){
             throw new IllegalArgumentException("El tamaño ingresado no es valido");
         }
-        if (proteccion == null || (!proteccion.equalsIgnoreCase("simple") && !proteccion.equalsIgnoreCase("reforzado"))){
+        if (proteccion == null || (!proteccion.equalsIgnoreCase("simple") && !proteccion.equalsIgnoreCase("reforzada"))){
             throw new IllegalArgumentException("valor ingresado no es valido");
         }
         this.tamanio = tamanio;
@@ -19,7 +19,7 @@ public class EnvioPaquete extends OrdenEnvio{
     @Override
     public double calcularValor() {
         double tarifaTamanio = tamanio.equalsIgnoreCase("mediano") ? 3500.0 : 2000.0;
-        double recargoProteccion = proteccion.equalsIgnoreCase("reforzado") ? 500.0 : 0.0;
+        double recargoProteccion = proteccion.equalsIgnoreCase("reforzada") ? 500.0 : 0.0;
         return getCantidadEnvios() * (tarifaTamanio + recargoProteccion);
     }
 

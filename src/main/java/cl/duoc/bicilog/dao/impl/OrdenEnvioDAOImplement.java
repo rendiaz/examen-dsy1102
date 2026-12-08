@@ -1,7 +1,7 @@
 package cl.duoc.bicilog.dao.impl;
 
 import cl.duoc.bicilog.dao.OrdenEnvioDAO;
-import cl.duoc.bicilog.dao.PersistenciaException;
+import cl.duoc.bicilog.Excepciones.PersistenciaException;
 import cl.duoc.bicilog.model.*;
 import cl.duoc.bicilog.conexion.ConexionBD;
 
@@ -69,10 +69,11 @@ public class OrdenEnvioDAOImplement implements OrdenEnvioDAO{
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
+                System.out.println("DEBUG -> correo leido de la BD: [" + rs.getString("remitente_correo") + "]");//debuggg
                 Remitente remitente = new Remitente(
-                        rs.getString("remitente_codigo"),
-                        rs.getString("remitente_nombre"),
-                        rs.getString("remitente_correo")
+                        rs.getString("remitente_codigo").trim(),
+                        rs.getString("remitente_nombre").trim(),
+                        rs.getString("remitente_correo").trim()
                 );
 
                 String tipo = rs.getString("tipo");

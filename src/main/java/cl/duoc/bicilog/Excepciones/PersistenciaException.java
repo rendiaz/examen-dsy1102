@@ -1,4 +1,4 @@
-package cl.duoc.bicilog.dao;
+package cl.duoc.bicilog.Excepciones;
 
 //excepcion para los errores de la base de datos apagado,malo o alguna fila que no existe)
 //en el codigo base el de cursos_capacitacion del profe el dao se tragaba los errores con un println aca no pa que quede mejor

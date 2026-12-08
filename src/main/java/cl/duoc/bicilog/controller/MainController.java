@@ -22,9 +22,10 @@ public class MainController {
     @FXML
     private TableView<OrdenEnvio> tabla;
     @FXML
-    private TableColumn<OrdenEnvio, String> colCodigo, colTipo, colRemitente, colEstado, colValor;
+    private TableColumn<OrdenEnvio, String> colCodigo, colTipo,colDescripcion, colRemitente, colEstado, colValor;
     @FXML
     private Label lblEstado;
+    @FXML private TableColumn<OrdenEnvio, String> colCantidad;
 
     //el controller solo habla con el repository, HelloApp se lo pasa
     private OrdenEnvioRepository repository;
@@ -35,10 +36,11 @@ public class MainController {
         //cada columna dice que dato de la solicitud muestra
         colCodigo.setCellValueFactory(d -> new javafx.beans.property.SimpleStringProperty(d.getValue().getCodigo()));
         colTipo.setCellValueFactory(d -> new javafx.beans.property.SimpleStringProperty(d.getValue() instanceof EnvioDocumentos ? "Documentos" : "Paquete"));
+        colDescripcion.setCellValueFactory(d -> new javafx.beans.property.SimpleStringProperty(d.getValue().getDescripcion()));
         colRemitente.setCellValueFactory(d -> new javafx.beans.property.SimpleStringProperty(d.getValue().getRemitente().getNombre()));
         colEstado.setCellValueFactory(d -> new javafx.beans.property.SimpleStringProperty(d.getValue().getEstado()));
         colValor.setCellValueFactory(d -> new javafx.beans.property.SimpleStringProperty("$" + (int) d.getValue().calcularValor()));
-
+        colCantidad.setCellValueFactory(d -> new javafx.beans.property.SimpleStringProperty(String.valueOf(d.getValue().getCantidadEnvios())));
         //cada vez que se escribe en el buscador se actualiza la tabla
         txtBuscar.textProperty().addListener((obs, ant, act) -> mostrarTabla());
     }
@@ -122,6 +124,7 @@ public class MainController {
 
     //muestra el error abajo y en una ventanita
     private void error(Exception e) {
+        e.printStackTrace();
         lblEstado.setText("Error: " + e.getMessage());
         new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
     }
