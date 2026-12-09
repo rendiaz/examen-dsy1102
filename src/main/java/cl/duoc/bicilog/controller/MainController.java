@@ -47,7 +47,9 @@ public class MainController {
 
     //HelloApp llama a este metodo para pasarle el repository
     public void setRepository(OrdenEnvioRepository repository) {
+
         this.repository = repository;
+
         try {
             repository.cargar();
             lblEstado.setText("Listo");
@@ -59,8 +61,12 @@ public class MainController {
 
     //pone en la tabla la lista del repository, filtrada por lo que hay en el buscador
     private void mostrarTabla() {
+        try {
         tabla.setItems(FXCollections.observableArrayList(repository.buscar(txtBuscar.getText())));
-    }
+        } catch (Exception e) {
+            error(e);
+        }
+        }
 
     //boton Nueva: abre el formulario vacio
     @FXML

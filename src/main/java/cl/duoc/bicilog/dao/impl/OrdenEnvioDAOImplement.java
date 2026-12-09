@@ -53,7 +53,10 @@ public class OrdenEnvioDAOImplement implements OrdenEnvioDAO{
                 ps.setString(9, paq.getTamanio());
                 ps.setString(10, paq.getProteccion());
             }
-            ps.executeUpdate();
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas == 0) {
+                throw new PersistenciaException("No se pudo registrar la solicitud. 0 filas afectadas.", null);
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al guardar la solicitud en la base de datos.", e);
         }
@@ -134,7 +137,10 @@ public class OrdenEnvioDAOImplement implements OrdenEnvioDAO{
                     ps.setString(7, paq.getProteccion());
                 }
                 ps.setString(8, envio.getCodigo());
-                ps.executeUpdate();
+                int filasAfectadas = ps.executeUpdate();
+                if (filasAfectadas == 0) {
+                    throw new PersistenciaException("No se pudo actualizar la solicitud " + envio.getCodigo() + ". Puede que ya no exista.", null);
+                }
             } catch (SQLException e) {
                 throw new PersistenciaException("Error al actualizar la solicitud" +  envio.getCodigo(), e);
             }
@@ -147,7 +153,10 @@ public class OrdenEnvioDAOImplement implements OrdenEnvioDAO{
         try (Connection connection = ConexionBD.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setString(1, codigo);
-            ps.executeUpdate();
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas == 0) {
+                throw new PersistenciaException("No se pudo eliminar la solicitud " + codigo + ". No se encontró en la base de datos.", null);
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al eliminar la solicitud" +  codigo, e);
         }

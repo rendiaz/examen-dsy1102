@@ -1,6 +1,7 @@
 package cl.duoc.bicilog.repository;
 
 //las interfaces dao el repository usa estas y no las clases de mysql
+import cl.duoc.bicilog.Excepciones.PersistenciaException;
 import cl.duoc.bicilog.dao.OrdenEnvioDAO;
 import cl.duoc.bicilog.dao.RemitenteDAO;
 //el modelo y la excepcion de reglas de negocio
@@ -32,11 +33,11 @@ public class OrdenEnvioRepository {
     }
 
     //vuelve a leer las solicitudes desde la bd
-    public void cargar() {
+    public void cargar() throws PersistenciaException {
         lista = ordenDAO.listarTodos();
     }
 
-    public List<Remitente> listarRemitentes() {
+    public List<Remitente> listarRemitentes() throws PersistenciaException {
         return remitenteDAO.listarTodos();
     }
 
@@ -45,7 +46,7 @@ public class OrdenEnvioRepository {
 
     //version 1: recibe un texto y busca por codigo o por nombre del remitente
     //si no se escribe nada devuelve la lista completa
-    public List<OrdenEnvio> buscar(String texto) {
+    public List<OrdenEnvio> buscar(String texto) throws PersistenciaException{
         String t = "";
         if (texto != null) {
             t = texto.trim().toLowerCase();
@@ -74,7 +75,7 @@ public class OrdenEnvioRepository {
         return resultado;
     }
 
-    public void registrarOrden(OrdenEnvio orden, boolean remitenteNuevo) {
+    public void registrarOrden(OrdenEnvio orden, boolean remitenteNuevo) throws PersistenciaException {
         //primero las validaciones antes de tocar la bd
         if (buscarPorCodigo(orden.getCodigo()) != null) {
             throw new ReglaNegocioException("Ya existe una solicitud con el codigo " + orden.getCodigo());
@@ -95,7 +96,7 @@ public class OrdenEnvioRepository {
         cargar();
     }
 
-    public void actualizarOrden(OrdenEnvio orden) {
+    public void actualizarOrden(OrdenEnvio orden) throws PersistenciaException{
         if (buscarPorCodigo(orden.getCodigo()) == null) {
             throw new ReglaNegocioException("La solicitud " + orden.getCodigo() + " ya no existe.");
         }
@@ -104,14 +105,14 @@ public class OrdenEnvioRepository {
         cargar();
     }
 
-    public void eliminarOrden(String codigo) {
+    public void eliminarOrden(String codigo) throws PersistenciaException {
         ordenDAO.eliminar(codigo);
         cargar();
     }
 
     //R3: maximo 10 EnvioDocumentos y 8 EnvioPaquete activos
     //activo es cualquier estado menos Finalizada como que esta en proceso :)
-    private void verificarLimite(OrdenEnvio orden) {
+    private void verificarLimite(OrdenEnvio orden) throws PersistenciaException {
         //una solicitud finalizada no cuenta como activa
         if ("Finalizada".equals(orden.getEstado())) {
             return;

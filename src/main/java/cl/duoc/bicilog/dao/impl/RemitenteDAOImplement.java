@@ -22,7 +22,12 @@ public class RemitenteDAOImplement implements RemitenteDAO {
             ps.setString(2, remitente.getNombre());
             ps.setString(3, remitente.getCorreo());
 
-            ps.executeUpdate();
+
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas == 0) {
+                // Le pasamos "null" como segundo parámetro para usar el constructor que ya tienen
+                throw new PersistenciaException("No se pudo guardar el remitente. 0 filas afectadas.", null);
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al guardar el remitente en la base de datos", e);
         }
